@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeCare - Simple Time Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>TimeCare</h1>
+        <p>Manage your time, simply.</p>
+    </header>
+
+    <div class="container">
+
+        <div class="dashboard-grid">
+            <!-- Daily Schedule Section -->
+            <section id="schedule-section" class="card">
+                <h2>📝 Daily Schedule</h2>
+                <div class="input-group">
+                    <input type="text" id="task-name" placeholder="Enter Task Name (e.g., Study)">
+                    <input type="time" id="task-time">
+                    <button onclick="addTask()">Add Task</button>
+                </div>
+                <ul id="task-list">
+                    <!-- Tasks will appear here -->
+                </ul>
+            </section>
+
+            <!-- Namaz Reminder Section -->
+            <section id="namaz-section" class="card">
+                <h2>🕌 Namaz Reminder</h2>
+                <div class="input-group">
+                    <label>Set Reminder Time:</label>
+                    <input type="time" id="namaz-time">
+                    <button onclick="setNamazReminder()">Set Reminder</button>
+                </div>
+                <p id="namaz-status"></p>
+            </section>
+
+            <!-- Bill Reminder Section -->
+            <section id="bill-section" class="card">
+                <h2>💳 Bill Due Date</h2>
+                <div class="input-group">
+                    <label>Bill Name:</label>
+                    <input type="text" id="bill-name" placeholder="e.g., Electricity">
+                    <label>Due Date:</label>
+                    <input type="date" id="bill-date">
+                    <button onclick="setBillReminder()">Set Reminder</button>
+                </div>
+                <p id="bill-status"></p>
+            </section>
+
+            <!-- Basic Alarm Section -->
+            <section id="alarm-section" class="card">
+                <h2>⏰ Quick Alarm</h2>
+                <div class="input-group">
+                    <label>Set Alarm:</label>
+                    <input type="time" id="alarm-time">
+                    <button onclick="setAlarm()">Set Alarm</button>
+                </div>
+                <p id="alarm-status"></p>
+            </section>
+
+            <!-- Assignment & Email Scheduler Section -->
+            <section id="assignment-section" class="card full-width">
+                <h2>📅 Assignments & Emails</h2>
+                <div class="input-group">
+                    <select id="schedule-type">
+                        <option value="Assignment">Assignment</option>
+                        <option value="Email">Email</option>
+                    </select>
+                    <input type="text" id="schedule-subject" placeholder="Subject / Checkpoint Name">
+                    <label>Deadline:</label>
+                    <input type="datetime-local" id="schedule-deadline">
+                    <button onclick="addSchedulerItem()">Schedule</button>
+                </div>
+                <ul id="schedule-list">
+                    <!-- Scheduled items appear here -->
+                </ul>
+            </section>
+        </div>
+
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h3>TimeCare</h3>
+                <p>Your simple, friendly time management companion. Stay punctual, stay organized.</p>
+            </div>
+            <div class="footer-section links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#schedule-section">Daily Schedule</a></li>
+                    <li><a href="#namaz-section">Namaz Reminder</a></li>
+                    <li><a href="#bill-section">Bill Reminder</a></li>
+                    <li><a href="#alarm-section">Quick Alarm</a></li>
+                    <li><a href="#assignment-section">Assignment Scheduler</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Contact</h3>
+                <p>Email: help@timecare.com</p>
+                <p>Phone: +123 456 7890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> TimeCare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
